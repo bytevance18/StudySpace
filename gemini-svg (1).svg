@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Deep Navy Theme Colors matching the icon -->
+    <linearGradient id="cap-body" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a6e" />
+      <stop offset="100%" stop-color="#0f2147" />
+    </linearGradient>
+    
+    <linearGradient id="cap-top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#284882" />
+      <stop offset="100%" stop-color="#11254a" />
+    </linearGradient>
+  </defs>
+
+  <g fill="none" fill-rule="evenodd">
+    <!-- Mortarboard Top Diamond -->
+    <polygon points="256,90 472,175 256,260 40,175" fill="url(#cap-top)" stroke="#0f2147" stroke-width="4" stroke-linejoin="round" />
+    
+    <!-- Top Edge Bevel/Highlight -->
+    <polygon points="256,98 448,175 256,252 64,175" fill="none" stroke="#3c62a8" stroke-width="3" opacity="0.6" />
+
+    <!-- Skull Cap Base / Headband -->
+    <!-- Underneath opening rim -->
+    <path d="M160,285 C160,285 160,360 256,380 C352,360 352,285 352,285" fill="#0b1833" />
+    
+    <!-- Cap Walls -->
+    <path d="M160,285 C160,335 200,375 256,380 C312,375 352,335 352,285 L352,240 C352,240 312,275 256,275 C200,275 160,240 160,240 Z" fill="url(#cap-body)" stroke="#0f2147" stroke-width="3" stroke-linejoin="round" />
+
+    <!-- Center Button (Tufte) -->
+    <ellipse cx="256" cy="175" rx="10" ry="6" fill="#11254a" />
+    <ellipse cx="256" cy="173" rx="6" ry="3.5" fill="#e2e8f0" />
+
+    <!-- Tassel hanging from the left -->
+    <g stroke="#1e3a6e" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Cord from center to left edge -->
+      <path d="M256,175 C210,185 140,205 115,235" fill="none" stroke-width="5" />
+      <path d="M256,175 C210,185 140,205 115,235" fill="none" stroke="#284882" stroke-width="3" />
+
+      <!-- Hanging Tassel Cord -->
+      <path d="M115,235 C110,260 112,290 108,315" fill="none" stroke-width="5" />
+      <path d="M115,235 C110,260 112,290 108,315" fill="none" stroke="#284882" stroke-width="3" />
+
+      <!-- Tassel Fringe/Pendant -->
+      <path d="M98,315 L118,315 L124,370 C124,375 118,380 113,380 C108,380 102,375 102,370 Z" fill="#1e3a6e" stroke="#0f2147" stroke-width="2" />
+    </g>
+  </g>
+</svg>

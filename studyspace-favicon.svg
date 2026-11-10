@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="StudySpace favicon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#1746B8"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <path d="M12 19.5c7.5-3.3 14-2.2 20 2.1v27c-6-4.3-12.5-5.4-20-2.1z" fill="#fff"/>
+  <path d="M52 19.5c-7.5-3.3-14-2.2-20 2.1v27c6-4.3 12.5-5.4 20-2.1z" fill="#EAF2FF"/>
+  <path d="M32 21.6v27" fill="none" stroke="#1746B8" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M17 25c4.2-1.1 7.8-.5 11 1.2M17 31c4.2-1.1 7.8-.5 11 1.2M47 25c-4.2-1.1-7.8-.5-11 1.2M47 31c-4.2-1.1-7.8-.5-11 1.2" fill="none" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
