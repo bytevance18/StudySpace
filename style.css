@@ -72,6 +72,11 @@ h1,h2,h3,.brand{
     background-color: #ced8e74d;
     border-radius: 8px;
 }
+.nav-links a.active{
+    background-color:#2564ebe6;
+    color:#FFFFFF;
+    border-radius: 8px;
+}
 
 #logo{
     height:35px;
