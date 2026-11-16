@@ -33,15 +33,23 @@ Google Fonts – Poppins and Inter for typography.
 📁 Project Structure
 
 StudySpace/
+<br>
 │
+<br>
 ├── index.html
+<br>
 │
-├── CSS/
+<br>
+├── CSS/<br>
 │   └── style.css
+<br>
 │
-├── Images/
-│   └── studyspace-favicon.svg
+<br>
+├── Images/<br>
+│    └── studyspace-favicon.svg
+<br>
 │
+<br>
 └── README.md
 
 🚀 Getting Started
