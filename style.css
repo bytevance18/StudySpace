@@ -10,7 +10,11 @@ h1,h2,h3,.brand{
 .navbar{
     display:flex; background-color:#ffffff;color:#080808 ; width:80%;
     margin:20px auto; justify-content: space-between; align-items: center;border-radius:15px;
-    padding: 15px 30px;box-shadow: 0px 10px 25px -5px rgba(0,0,0,0.5), 0 8px 10px -6px rgb(0,0,0,0.5)}
+    padding: 15px 30px;box-shadow: 0px 10px 25px -5px rgba(0,0,0,0.5), 0 8px 10px -6px rgb(0,0,0,0.5);
+    position: sticky;top:8px;z-index:1000;background-color: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
 
 .brand{
     display: flex;
