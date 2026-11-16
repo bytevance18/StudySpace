@@ -40,7 +40,7 @@ h1,h2,h3,.brand{
 .nav-links{
     display:grid;
     grid-template-columns:repeat(5,minmax(max-content,1fr));
-    gap:0px;
+    gap:8px;
     list-style-type:none;
     margin:0;
     padding:0;
