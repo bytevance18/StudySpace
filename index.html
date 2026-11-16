@@ -246,5 +246,70 @@
 
     <footer>
     </footer>
+
+    <script>
+
+    // Select all navbar links
+    const navLinks = document.querySelectorAll(
+        '.nav-links a[href^="#"]'
+    );
+
+    // Find the sections connected to those links
+    const sections = Array.from(navLinks)
+        .map(link => document.querySelector(link.getAttribute('href')))
+        .filter(section => section !== null);
+
+    // Keep track of visible sections
+    const visibleSections = new Map();
+
+    // Intersection Observer
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+                visibleSections.set(entry.target, entry.intersectionRatio);
+            } else {
+                visibleSections.delete(entry.target);
+            }
+
+        });
+
+        // Find the most visible section
+        const currentSection = [...visibleSections.entries()]
+            .sort((a, b) => b[1] - a[1])[0];
+
+        if (currentSection) {
+
+            const sectionId = currentSection[0].id;
+
+            // Update active navbar link
+            navLinks.forEach(link => {
+
+                const isActive = link.getAttribute('href') === `#${sectionId}`;
+
+                link.classList.toggle('active', isActive);
+
+                if (isActive) {
+                    link.setAttribute('aria-current', 'location');
+                } else {
+                    link.removeAttribute('aria-current');
+                }
+
+            });
+
+        }
+
+    }, {
+        rootMargin: '-15% 0px -65% 0px',
+        threshold: [0, 0.1, 0.25, 0.5, 0.75, 1]
+    });
+
+    // Observe all sections
+    sections.forEach(section => {
+        observer.observe(section);
+    });
+
+</script>
 </body>
 </html>
