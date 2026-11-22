@@ -9,9 +9,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet">
-
 </head>
 <body>
     <header class="navbar">
@@ -237,165 +234,82 @@
                     </tr>
                 </tbody>
             </table>
-        </div>
-    </section>
+
         <!--Dividing Sections-->
 
-        <hr class="section-divider goals-divider">
+        <hr class="section-divider">
 
         <!--Goals Section-->
-        
-    <section id="goals" class="goals-section">
-
-        <!--Section Heading-->
-        <div class="section-heading">
-            <p class="section-tag">SMALL STEPS, BIG RESULTS</p>
-            <h2>My Daily Goals</h2>
-            <p id="section-description">Build good habits and stay consistent.</p>
-        </div>
-
-        <!--Goals Container-->
-        <div class="goals-container">
-
-                <!--Academic Goals Card-->
-                <article class="goal-card">
-                <h3>📚 Academic Goals</h3>
-                <ul class="goal-list">
-                    <li>
-                        <label>
-                            <input type="checkbox">
-                            <span>Revise Trigonometric Identities</span>
-                        </label>
-                    </li>
-
-                    <li>
-                        <label>
-                            <input type="checkbox">
-                            <span>Study Print Culture</span>
-                        </label>
-                    </li>
-
-                    <li>
-                        <label>
-                            <input type="checkbox">
-                            <span>Complete Nomenclature</span>
-                        </label>
-                    </li>
-                </ul>
-            </article>
-
-                <!--Programming Goals Card-->
-            <article class="goal-card">
-                <h3>💻 Programming</h3>
-                <ul class="goal-list">
-                    <li>
-                        <label>
-                            <input type="checkbox">
-                            <span>Practise Python</span>
-                        </label>
-                    </li>
-
-                    <li>
-                        <label>
-                            <input type="checkbox">
-                            <span>Complete Website Project</span>
-                        </label>
-                    </li>
-
-                    <li>
-                        <label>
-                            <input type="checkbox">
-                            <span>Explore AI Concepts</span>
-                        </label>
-                    </li>
-                </ul>
-            </article>
-
-                <!--Personal Goals Card-->
-            <article class="goal-card">
-                <h3>🎯 Personal</h3>
-                <ul class="goal-list">
-                    <li>
-                        <label>
-                            <input type="checkbox">
-                            <span>Reading</span>
-                        </label>
-                    </li>
-
-                    <li>
-                        <label>
-                            <input type="checkbox">
-                            <span>Workout</span>
-                        </label>
-                    </li>
-
-                    <li>
-                        <label>
-                            <input type="checkbox">
-                            <span>Limit Screen Time</span>
-                        </label>
-                    </li>
-                </ul>
-            
-            </article>
-        </div>
-    </section>
-
-            <!--Dividing Sections-->
-
-        <hr class="section-divider goals-section">
-
-            <!--About Section-->
-    <section id="about" class="about-section">
-        <div class="section-heading">
-
-        <p class="section-tag">ABOUT US</p>
-        <h2>What is StudySpace?</h2>
-        <p class="about-description">
-            StudySpace is a student-focused platform designed
-            to make learning more organised and productive.</p>
-
-        <p class="about-description">
-            From managing subjects and planning study sessions
-            to setting daily goals, StudySpace brings everything
-            together in one place.
-        </p>
-
         </div>
     </section>
     </main>
 
-    <!--Website Footer-->
-    <footer class="site-footer">
-        <div class="footer-container">
-
-            <!--Information-->
-            <div class="footer-brand">
-                <a href="#home" class="footer-logo"><h2>StudySpace</h2></a>
-                <p>Organise. Learn. Grow. Achieve.</p>
-                <p class="footer-description">
-                Making learning more organised, productive
-                and meaningful.
-                </p>
-            </div>
-
-            <!-- Quick Links -->
-            <div class="footer-navigation">
-                <h3>Quick Links</h3>
-            <ul class="footer-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#subjects">Subjects</a></li>
-                <li><a href="#timetable">Timetable</a></li>
-                <li><a href="#goals">Goals</a></li>
-                <li><a href="#about">About</a></li>
-            </ul>
-            </div>
-        </div>
-
-        <!-- Copyright -->
-    <div class="footer-bottom">
-        <p>© 2026 StudySpace. All rights reserved.</p>
-    </div>
+    <footer>
     </footer>
+
+    <script>
+
+    // Select all navbar links
+    const navLinks = document.querySelectorAll(
+        '.nav-links a[href^="#"]'
+    );
+
+    // Find the sections connected to those links
+    const sections = Array.from(navLinks)
+        .map(link => document.querySelector(link.getAttribute('href')))
+        .filter(section => section !== null);
+
+    // Keep track of visible sections
+    const visibleSections = new Map();
+
+    // Intersection Observer
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+                visibleSections.set(entry.target, entry.intersectionRatio);
+            } else {
+                visibleSections.delete(entry.target);
+            }
+
+        });
+
+        // Find the most visible section
+        const currentSection = [...visibleSections.entries()]
+            .sort((a, b) => b[1] - a[1])[0];
+
+        if (currentSection) {
+
+            const sectionId = currentSection[0].id;
+
+            // Update active navbar link
+            navLinks.forEach(link => {
+
+                const isActive = link.getAttribute('href') === `#${sectionId}`;
+
+                link.classList.toggle('active', isActive);
+
+                if (isActive) {
+                    link.setAttribute('aria-current', 'location');
+                } else {
+                    link.removeAttribute('aria-current');
+                }
+
+            });
+
+        }
+
+    }, {
+        rootMargin: '-15% 0px -65% 0px',
+        threshold: [0, 0.1, 0.25, 0.5, 0.75, 1]
+    });
+
+    // Observe all sections
+    sections.forEach(section => {
+        observer.observe(section);
+    });
+
+</script>
 </body>
 </html>
