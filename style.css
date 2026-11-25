@@ -424,6 +424,7 @@ h1,h2,h3,.brand{
 }
 
 .goals-section{
+    margin-top:60px;
     margin-bottom:70px;
 }
 .goal-list{
@@ -501,6 +502,7 @@ h1,h2,h3,.brand{
 
 .about-section{
     padding: 20px 6% ;
+    margin-top:50px
 }
 
 .about-description{
